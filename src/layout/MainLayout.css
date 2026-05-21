@@ -1,0 +1,16 @@
+.main-layout {
+  padding: 0;
+  min-height: 100vh;
+  background: #f9fafb;
+  direction: rtl;
+}
+
+.sidebar-col {
+  padding: 0;
+  order: -1;
+}
+
+.content-col {
+  padding: 0;
+  min-height: 100vh;
+}

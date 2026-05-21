@@ -1,0 +1,14 @@
+.title-header-text{
+    font-family: 'Tajawal',sans-serif;
+    font-weight: 800;
+    line-height: 1.2;
+    font-size: 32px;
+    color: var(--title-color);
+    margin: 16px 0;
+    direction: rtl;
+}
+
+.title-header-text img {
+    width: 36px;
+    height: 36px;
+}

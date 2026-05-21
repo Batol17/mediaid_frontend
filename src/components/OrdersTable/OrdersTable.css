@@ -1,0 +1,122 @@
+/* Wrapper */
+.orders-table-wrapper {
+  margin-top: 24px;
+}
+
+/* Table Card */
+.table-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+/* Table Header (title + icon in same card) */
+.table-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.table-header-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.table-header-text {
+  font-family: "Tajawal", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: #003366;
+  margin: 0;
+}
+
+/* Table Styles */
+.orders-table {
+  margin-bottom: 0;
+  direction: rtl;
+  width: 100%;
+}
+
+.orders-table thead th {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid #e8e8e8;
+  font-weight: 700;
+  font-size: 14px;
+  color: #1a1a1a;
+  padding: 12px 16px;
+  text-align: center;
+  font-family: "Tajawal", sans-serif;
+}
+
+.orders-table tbody td {
+  border: none;
+  border-bottom: 1px solid #f0f0f0;
+  padding: 14px 16px;
+  font-size: 14px;
+  color: #333;
+  vertical-align: middle;
+  text-align: center;
+  font-family: "Tajawal", sans-serif;
+}
+
+.orders-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.orders-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.orders-table tbody tr:hover {
+  background: #f8f9fa;
+}
+
+/* Status Badge */
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: "Tajawal", sans-serif;
+}
+
+.status-new {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.status-processing {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+/* View Button */
+.view-btn {
+  background: #0066cc !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 50px !important;
+  padding: 6px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: "Tajawal", sans-serif;
+  transition: all 0.2s ease;
+  min-width: 70px;
+}
+
+.view-btn:hover {
+  background: #0052a3 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+}
+
+.view-btn:active {
+  transform: translateY(0);
+}

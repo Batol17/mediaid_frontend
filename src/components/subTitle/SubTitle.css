@@ -1,0 +1,14 @@
+
+.sub-title-text{
+    color: var(--title-color);
+    font-family: 'Tajawal',sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    margin: 0;
+    direction: rtl;
+}
+
+.sub-title-text + img,
+div img + .sub-title-text {
+    margin-right: 8px;
+}
