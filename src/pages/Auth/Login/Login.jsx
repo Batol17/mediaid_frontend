@@ -10,7 +10,7 @@ import {
 import { useLoginMutation } from "../../../redux/features/auth/authApi";
 import Lock from "../../../assets/icons/lock.svg";
 import Email from "../../../assets/icons/email.svg";
-import "./login.css";
+import "./Login.css";
 import Cookies from "universal-cookie";
 import { useNavigate } from "react-router-dom";
 
