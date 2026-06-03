@@ -1,48 +1,88 @@
-import { Clock } from "lucide-react"
+import { OrderIcon } from "../icons/CustomIcons"
+import { Eye } from "lucide-react"
+import { useGetPharmacyOrdersQuery } from "../../redux/features/pharmacy/pharmacyApi"
+
+const statusMap = {
+  pending: { label: "جديد", className: "bg-white text-gray-700 border border-gray-200" },
+  preparing: { label: "قيد المعالجة", className: "bg-white text-gray-700 border border-gray-200" },
+  confirmed: { label: "تم التأكيد", className: "bg-white text-gray-700 border border-gray-200" },
+  ready: { label: "جاهز", className: "bg-white text-gray-700 border border-gray-200" },
+}
 
 export default function OrdersTable() {
-  const orders = [
-    { id: 45689, customer: "فادي الأحمد", time: "5 دقائق", status: "جديد" },
-    { id: 45689, customer: "فادي الأحمد", time: "5 دقائق", status: "جديد" },
-    { id: 45690, customer: "علي الحسن", time: "15 دقيقة", status: "قيد المعالجة" },
-    { id: 45691, customer: "فادي الأحمد", time: "15 دقيقة", status: "قيد المعالجة" },
-  ]
+  const { data, isLoading, isError } = useGetPharmacyOrdersQuery()
+  const orders = data?.data ?? []
+
+  if (isLoading) {
+    return (
+      <div className="bg-white rounded-2xl shadow overflow-hidden">
+        <div className="flex items-center gap-2 p-5 border-b border-gray-100">
+          <OrderIcon className="w-5 h-5 text-[#003366]" />
+          <h3 className="text-lg font-bold text-[#003366] m-0">جدول الطلبات النشطة</h3>
+        </div>
+        <div className="p-4 text-center py-8">
+          <p className="text-gray-500 text-sm m-0">جاري التحميل...</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (isError) {
+    return (
+      <div className="bg-white rounded-2xl shadow overflow-hidden">
+        <div className="flex items-center gap-2 p-5 border-b border-gray-100">
+          <OrderIcon className="w-5 h-5 text-[#003366]" />
+          <h3 className="text-lg font-bold text-[#003366] m-0">جدول الطلبات النشطة</h3>
+        </div>
+        <div className="p-4 text-center py-8">
+          <p className="text-red-500 text-sm m-0">فشل في تحميل الطلبات</p>
+        </div>
+      </div>
+    )
+  }
 
   return (
-    <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
-      <div className="flex items-center gap-2 p-4 border-b border-gray-200">
-        <Clock className="w-6 h-6 text-blue-900" />
-        <h3 className="text-lg font-bold text-gray-800 m-0">جدول الطلبات النشطة</h3>
+    <div className="bg-white rounded-2xl shadow overflow-hidden">
+      <div className="flex items-center gap-2 p-5 border-b border-gray-100">
+        <OrderIcon className="w-5 h-5 text-[#003366]" />
+        <h3 className="text-lg font-bold text-[#003366] m-0">جدول الطلبات النشطة</h3>
       </div>
 
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b-2 border-gray-300">
-              <th className="text-right p-3 font-semibold text-gray-700">رقم الطلب</th>
-              <th className="text-right p-3 font-semibold text-gray-700">الزبون</th>
-              <th className="text-right p-3 font-semibold text-gray-700">الوقت المنقضي</th>
-              <th className="text-right p-3 font-semibold text-gray-700">الحالة</th>
-              <th className="text-center p-3 font-semibold text-gray-700">عرض</th>
+              <th className="text-right p-4 font-bold text-gray-700 text-sm">رقم الطلب</th>
+              <th className="text-right p-4 font-bold text-gray-700 text-sm">الزبون</th>
+              <th className="text-right p-4 font-bold text-gray-700 text-sm">الوقت المنقضي</th>
+              <th className="text-right p-4 font-bold text-gray-700 text-sm">الحالة</th>
+              <th className="text-center p-4 font-bold text-gray-700 text-sm">عرض</th>
             </tr>
           </thead>
           <tbody>
-            {orders.map((order, index) => (
-              <tr
-                key={index}
-                className="border-b border-gray-100 hover:bg-gray-50 transition-colors"
-              >
-                <td className="p-3 font-medium text-gray-800">{order.id}</td>
-                <td className="p-3 text-gray-600">{order.customer}</td>
-                <td className="p-3 text-gray-600">{order.time}</td>
-                <td className="p-3 text-gray-700">{order.status}</td>
-                <td className="p-3 text-center">
-                  <button className="px-6 py-1.5 bg-blue-600 text-white text-sm rounded-full hover:bg-blue-700 active:bg-blue-800 transition-all duration-200 font-medium cursor-pointer">
-                    عرض
-                  </button>
-                </td>
-              </tr>
-            ))}
+            {orders.map((order) => {
+              const statusInfo = statusMap[order.status] || { label: order.status, className: "bg-white text-gray-700 border border-gray-200" }
+              return (
+                <tr
+                  key={order.orderId}
+                  className="border-b border-gray-100 hover:bg-gray-50/50 transition-colors"
+                >
+                  <td className="p-4 font-medium text-gray-800">{order.orderId.slice(0, 8)}</td>
+                  <td className="p-4 text-gray-700">{order.customerName}</td>
+                  <td className="p-4 text-gray-700">{order.elapsedTime}</td>
+                  <td className="p-4">
+                    <span className={`inline-block px-4 py-1.5 rounded-lg text-sm font-medium ${statusInfo.className}`}>
+                      {statusInfo.label}
+                    </span>
+                  </td>
+                  <td className="p-4 text-center">
+                    <button className="inline-flex items-center gap-1.5 px-6 py-2 bg-[#0066CC] text-white text-sm rounded-full hover:bg-[#045CB3] active:bg-[#003366] transition-all duration-200 font-medium cursor-pointer">
+                      عرض
+                    </button>
+                  </td>
+                </tr>
+              )}
+            )}
           </tbody>
         </table>
       </div>

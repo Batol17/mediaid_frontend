@@ -1,107 +1,142 @@
 import { Card, Badge, Button } from "react-bootstrap"
 import "./OrderCard.css"
+
 import userImg from "../../assets/images/user.png"
 import presImg from "../../assets/images/wsf.jpg"
 
-export default function OrderCard({order}){
+export default function OrderCard({ order }) {
 
-const statusMap = {
-new:{ label:"جديد", class:"orders-status-new" },
-processing:{ label:"قيد التنفيذ", class:"orders-status-processing" },
-ready:{ label:"جاهز", class:"orders-status-ready" }
-}
+  const statusMap = {
+    new: {
+      label: "جديد",
+      className: "orders-status-new",
+    },
 
-const status = statusMap[order.status]
+    processing: {
+      label: "قيد التنفيذ",
+      className: "orders-status-processing",
+    },
 
-return (
+    ready: {
+      label: "جاهز",
+      className: "orders-status-ready",
+    },
 
-<Card className="orders-card">
+    completed: {
+      label: "مكتمل",
+      className: "orders-status-completed",
+    },
+  }
 
-<Card.Body>
+  const status = statusMap[order.status]
 
-{/* HEADER */}
-<div className="orders-card-header">
+  return (
+    <Card className="orders-card">
 
-<Badge className={`orders-status ${status.class}`}>
-{status.label} <span className="dot"></span>
-</Badge>
-<h3 className="order-card-title">#ORD-55 | |منذ 5 دقائق</h3>
+      <Card.Body>
 
-</div>
+        {/* HEADER */}
+        <div className="orders-card-header">
 
-<hr/>
+          <Badge
+            className={`orders-status ${status.className}`}
+          >
+            <span className="dot"></span>
 
-{/* USER */}
-<div className="orders-user">
+            {status.label}
+          </Badge>
 
-<img src={userImg} alt=""/>
+          <h3 className="order-card-title">
+            #{order.id} | {order.createdAt}
+          </h3>
+        </div>
 
-<h5>{order.client}</h5>
+        <hr />
 
-</div>
+        {/* USER */}
+        <div className="orders-user">
 
-{/* DETAILS */}
-<div className="orders-details">
+          <img
+            src={userImg}
+            alt=""
+          />
 
-<p>
-<strong>العميل :</strong> {order.client}
-</p>
+          <h5>{order.customer}</h5>
+        </div>
 
-<p>
-<strong>الأدوية :</strong>
-</p>
+        {/* DETAILS */}
+        <div className="orders-details">
 
-<ul>
-{order.meds.map((m,i)=>(
-<li key={i}>{m}</li>
-))}
-</ul>
+          <p>
+            <strong>العميل :</strong>
 
-</div>
+            {order.customer}
+          </p>
 
-{/* prescription + payment */}
-<div className="orders-middle">
+          <p>
+            <strong>الأدوية :</strong>
+          </p>
 
-<img src={presImg} alt="" className="orders-prescription"/>
+          <ul>
 
-<span className="orders-card-payment">
-COD
-</span>
+            {order.medicines.map((m, i) => (
 
-</div>
+              <li key={i}>
+                {m.name} x{m.qty}
+              </li>
+            ))}
+          </ul>
+        </div>
 
-{/* ACTIONS */}
-<div className="orders-card-actions">
+        {/* prescription + payment */}
+        <div className="orders-middle">
 
-{order.status==="new" && (
-<>
-<Button className="orders-btn-reject">
-✕ رفض
-</Button>
+          <img
+            src={presImg}
+            alt=""
+            className="orders-prescription"
+          />
 
-<Button className="orders-btn-accept">
-✓ قبول
-</Button>
-</>
-)}
+          <span className="orders-card-payment">
+            {order.paymentMethod}
+          </span>
+        </div>
 
-{order.status==="processing" && (
-<Button className="orders-btn-done">
-تم التنفيذ
-</Button>
-)}
+        {/* ACTIONS */}
+        <div className="orders-card-actions">
 
-{order.status==="ready" && (
-<Button className="orders-btn-deliver">
-تم التسليم
-</Button>
-)}
+          {order.status === "new" && (
+            <>
+              <Button className="orders-btn-reject">
+                ✕ رفض
+              </Button>
 
-</div>
+              <Button className="orders-btn-accept">
+                ✓ قبول
+              </Button>
+            </>
+          )}
 
-</Card.Body>
+          {order.status === "processing" && (
+            <Button className="orders-btn-done">
+              تم التنفيذ
+            </Button>
+          )}
 
-</Card>
+          {order.status === "ready" && (
+            <Button className="orders-btn-deliver">
+              تم التسليم
+            </Button>
+          )}
 
-)
+          {order.status === "completed" && (
+            <Button className="orders-btn-completed">
+              مكتمل
+            </Button>
+          )}
+        </div>
+
+      </Card.Body>
+    </Card>
+  )
 }

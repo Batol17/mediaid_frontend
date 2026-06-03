@@ -1,54 +1,110 @@
-import { ClipboardList, AlertTriangle, Clock } from "lucide-react"
+import { FileTextIcon, NotifyIcon, HourIcon } from "../icons/CustomIcons";
+
+import {
+  useGetLowAmountProductsQuery,
+  useGetInProgressOrdersQuery,
+  useGetNewOrdersQuery,
+} from "../../redux/features/products/productsApi";
+
+const cardStyles = [
+  { color: "var(--title-color)", bg: "#DCECFB" },
+  { color: "#8F0404", bg: "#FFE7C3" },
+  { color: "#00B55D", bg: "#CDFFE6" },
+];
 
 export default function StatsCards() {
+  const {
+    data: newOrders,
+    isLoading: newOrdersLoading,
+    error: newOrdersError,
+  } = useGetNewOrdersQuery();
+
+  const {
+    data: lowAmountProducts,
+    isLoading: lowAmountLoading,
+    error: lowAmountError,
+  } = useGetLowAmountProductsQuery();
+
+  const {
+    data: inProgressOrders,
+    isFetching,
+    isLoading: inProgressLoading,
+    error: inProgressError,
+  } = useGetInProgressOrdersQuery();
+ 
+  console.log({
+    data: newOrders,
+    isLoading: newOrdersLoading,
+    error: newOrdersError,
+  });
   const stats = [
     {
       title: "الطلبات الجديدة",
-      value: 15,
-      icon: ClipboardList,
-      bgColor: "bg-blue-100",
-      iconColor: "text-blue-600",
-      textColor: "text-blue-900",
+      value: newOrders?.data?.length ?? 0,
+      loading: newOrdersLoading,
+      error: newOrdersError,
+      icon: FileTextIcon,
     },
     {
       title: "منتجات شارفت على النفاذ",
-      value: 10,
-      icon: AlertTriangle,
-      bgColor: "bg-orange-100",
-      iconColor: "text-red-700",
-      textColor: "text-red-800",
+      value: lowAmountProducts?.data?.count ?? 0,
+      loading: lowAmountLoading,
+      error: lowAmountError,
+      icon: NotifyIcon,
     },
     {
       title: "طلبات قيد التنفيذ",
-      value: 8,
-      icon: Clock,
-      bgColor: "bg-green-100",
-      iconColor: "text-green-600",
-      textColor: "text-green-800",
+      value: inProgressOrders?.data?.count ?? 0,
+      loading: inProgressLoading,
+      error: inProgressError,
+      icon: HourIcon,
     },
-  ]
+  ];
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
       {stats.map((stat, index) => {
-        const Icon = stat.icon
+        const Icon = stat.icon;
+        const style = cardStyles[index];
+
         return (
           <div
             key={index}
-            className={`${stat.bgColor} rounded-xl p-5 shadow-lg transition-all duration-300 hover:shadow-xl`}
+            className="rounded-2xl p-6 shadow-sm transition-all duration-300 hover:shadow-lg"
+            style={{ background: style.bg }}
           >
-            <div className="flex items-center justify-between">
-              <div className={stat.textColor}>
-                <p className="text-base font-bold m-0">{stat.title}</p>
-                <h2 className="text-2xl font-bold mt-1 mb-0">{stat.value}</h2>
+            <div className="flex flex-row-reverse items-center justify-center gap-6 text-center">
+              <div
+                className="text-center"
+                style={{ color: style.color }}
+              >
+                <p className="text-base font-bold m-0">
+                  {stat.title}
+                </p>
+
+                <h2 className="text-3xl font-bold mt-2 mb-0">
+                  {stat.loading &&  !stat.value 
+                    ? "..."
+                    : stat.error
+                    ? "0"
+                    : stat.value}
+                </h2>
               </div>
-              <div className={`${stat.bgColor} rounded-lg p-2`}>
-                <Icon className={`w-10 h-10 ${stat.iconColor}`} />
+
+              <div
+                className="rounded-xl p-3 flex items-center justify-center"
+                style={{
+                  color: style.color,
+                  width: "65px",
+                  height: "65px",
+                }}
+              >
+                <Icon />
               </div>
             </div>
           </div>
-        )
+        );
       })}
     </div>
-  )
+  );
 }

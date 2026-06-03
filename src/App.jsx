@@ -13,40 +13,59 @@ import SignUp from "./pages/Auth/SignUp/SignUp"
 import EnsureLogin from "./pages/Auth/EnsureLogin/EnsureLogin"
 import DataPharmacy from "./pages/Auth/DataPharmacy/DataPharmacy"
 import SuccessVerification from "./pages/Auth/SuccessVerification/SuccessVerification"
-
+import { useGetPharmaciesDetailQuery } from "./redux/features/pharmacy/pharmacyApi"
+import Products from "./pages/Products/Products"
+import Cookies from "universal-cookie"
 function App(){
-    const getProducts = async () => {
-        try {
-          const response = await axios.get("http://localhost:3000/products");
-          console.log('jjjj',response.data);
-        } catch (error) {
-          console.error("Error fetching products:", error.message);
-        }
-      };
+    // const cookies = new Cookies();
+    // const getInProgressOrders = async () => {
+    //     try {
+    //       const token = cookies.get("token");
       
-      useEffect(() => {
-        getProducts();
-      }, []);
+    //       const response = await axios.get(
+    //         `${import.meta.env.VITE_API}/orders/pharmacy`,
+    //         {
+    //           headers: {
+    //             Authorization: `Bearer ${token}`,
+    //           },
+    //         }
+    //       );
+      
+    //       console.log("Response:", response.data);
+    //     } catch (error) {
+    //       console.error("Error:", error.response?.data || error.message);
+    //     }
+    //   };
+      
+    //   getInProgressOrders();
+  const { data: pharmacy, isLoading, error } =
+  useGetPharmaciesDetailQuery();
+   
+      
+useEffect(() => {
+  console.log(pharmacy,'phar');
+}, [pharmacy]);
 
     return(
         <BrowserRouter>
             <Routes>
                 {/* Auth Pages without Sidebar */}
-               
+            
 
                 {/* Dashboard Pages with Sidebar */}
                 <Route path="/" element={<MainLayout/>}>
                     <Route index element={<Dashboard/>}/>
                     <Route path="/login" element={<Login/>}/>
                     <Route path="/signup" element={<SignUp/>}/>
-                    
+                       
+                    <Route path="data-pharmacy" element={<DataPharmacy/>}/>
+                    <Route path="ensure-login" element={<EnsureLogin/>}/>
+                    <Route path="success-verification" element={<SuccessVerification/>}/>
                     <Route path="orders" element={<Orders/>}/>
                     <Route path="inventory" element={<Inventory/>}/>
+                    <Route path="products" element={<Products/>}/>
                     <Route path="delivery" element={<Delivery/>}/>
                     <Route path="chats" element={<Chats/>}/>
-                    <Route path="data-pharmacy" element={<DataPharmacy/>}/>
-                    <Route path="/ensure-login" element={<EnsureLogin/>}/>
-                    <Route path="/success-verification" element={<SuccessVerification/>}/>
                 </Route>
             </Routes>
         </BrowserRouter>

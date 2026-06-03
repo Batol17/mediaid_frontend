@@ -7,7 +7,7 @@ const SuccessVerification = () => {
   const navigate = useNavigate();
 
   const handleStart = () => {
-    navigate("/dataPharmacy");
+    navigate("/");
   };
 
   return (

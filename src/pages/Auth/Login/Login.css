@@ -1,5 +1,5 @@
 .login-page {
-  min-height: 90dvh;
+  min-height: 88dvh;
   display: flex;
   flex-direction: column;
   direction: rtl;
@@ -58,7 +58,9 @@
 .title {
   text-align: center;
   margin-bottom: 60px;
-  font-weight: bold;
+  font-weight: 700;
+  font-size: 32px;
+
 }
 
 /* INPUT WRAPPER */

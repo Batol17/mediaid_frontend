@@ -37,14 +37,21 @@ const Login = () => {
   
     try {
       const res = await login(formData).unwrap();
-  
+     console.log(res?.data.access_token);
+     
       // تخزين التوكن
-      cookies.set("token", res.token, {
+      cookies.set("token", res?.data.access_token, {
         path: "/",
         maxAge: 60 * 60 * 24 * 7, // أسبوع
         // secure: true,
         sameSite: "strict",
       });
+      cookies.set("email", res?.data.user.email, {
+        path: "/",
+        maxAge: 60 * 60 * 24 * 7, // أسبوع
+        // secure: true,
+        sameSite: "strict",
+      })
   
       navigate("/ensure-login");
   
@@ -54,8 +61,8 @@ const Login = () => {
   };
   
   return (
-    <div className="login-page mx-5 p-0">
-      <Row className="g-0 h-100">
+    <div className="login-page m-5 p-0">
+      <Row className="g-0 ">
 
         {/* RIGHT SIDE */}
         <Col md={6} className="login-blue-side">

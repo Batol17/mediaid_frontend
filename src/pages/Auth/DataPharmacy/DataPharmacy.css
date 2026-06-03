@@ -1,176 +1,156 @@
+/* ───── Page Wrapper ───── */
 .data-pharmacy-page-wrapper {
-  padding: 20px;
-  width: 70%;
-  margin: auto;
-  background-color: transparent;
-}
-
-.data-pharmacy-container {
-  padding: 10px;
-  background-color: #fff;
-  direction: rtl;
-}
-
-.data-pharmacy-header-section {
-  padding: 0;
-  margin-bottom: 30px;
-}
-
-.main-title {
-  color: #333;
-  font-size: 28px;
-  margin-bottom: 10px;
-  font-weight: 500;
+  padding: 32px 20px 0;
+  max-width: 720px;
+  margin: 0 auto;
 }
 
 .sub-title {
   color: #666;
-  font-size: 36px;
+  font-size: 32px;
   font-weight: 400;
-  max-width: 800px;
-  margin: 0 auto;
   text-align: center;
-  line-height: 1.5;
+  line-height: 1.7;
+  margin: 0;
 }
 
+/* ───── Form ───── */
+.pharmacy-form {
+  width: 92%;
+  margin: 0 auto;
+}
+
+.form-sections-row {
+  margin-top: 36px;
+}
+
+/* ───── Form Box ───── */
 .form-box-container {
-  background-color: #ebebeb;
-  border-radius: 12px;
-  padding: 40px 30px;
-  min-height: 520px;
-  box-shadow: none;
+  background: #ebebeb;
+  border-radius: 20px;
+  padding: 28px;
+  min-height: 560px;
+  height: 100%;
+  overflow: hidden;
 }
 
-.right-box-tabs {
-  margin-left: 0;
-}
-
-.left-box-inputs {
-  margin-right: 0;
-}
-
-/* Right Box Styling (Inputs) */
-.input-field-group , .working-hours-header-row  {
+/* ───── Input Groups ───── */
+.input-field-group,
+.working-hours-header-row {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  margin-bottom: 15px;
-  gap: 15px;
+  gap: 14px;
+  margin-bottom: 24px;
 }
 
-.input-field-group label ,
-.working-hours-main-label{
-  font-size: 18px;
+.input-field-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-row-group {
+  margin-bottom: 24px;
+}
+
+.form-row-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-row-group .input-field-group {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.form-row-group .input-field-group label {
+  width: 100%;
+  font-size: 14px;
+}
+
+.form-row-group .pharmacy-input-field {
+  width: 100%;
+  height: 46px;
+  flex: none;
+}
+
+.input-field-group label,
+.working-hours-main-label {
+  width: 120px;
+  font-size: 16px;
+  font-weight: 600;
   color: #333;
   text-align: right;
-  white-space: nowrap;
-  font-weight: 500;
-  width: 120px;
-}
-
-.star {
-  color: #d9534f;
-  margin-right: 2px;
-}
-
-.working-hours-section {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  margin-bottom: 25px;
-  justify-content: flex-start;
- 
-
-}
-
-
-
-.working-hours-select-box {
-  background-color: #fff;
-  border-radius: 12px;
-  padding: 8px 15px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  cursor: pointer;
-  height: 60px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-  width: 280px;
-  transition: all 0.3s ease;
-  
-  background-color: #f3f3f3;
-}
-
-.working-hours-select-box.open {
-  border: 1px solid #003366;
-}
-
-.pharmacy-input-field {
-  flex: 0 0 280px;
-  height: 45px;
-  border: none;
-  border-radius: 12px;
-  padding: 0 15px;
-  background-color: #f3f3f3;
-  outline: none;
-  font-size: 16px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-}
-
-.working-hours-inputs-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding-right: 15px;
-  margin-top: 10px;
-}
-
-.hour-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-}
-
-.hour-label {
-  font-size: 16px;
-  color: #333;
-  width: 140px;
   flex-shrink: 0;
 }
 
-.hour-input-field {
-  width: 100px;
-  height: 40px;
-  border: none;
-  border-radius: 8px;
-  background-color: #f3f3f3;
-  text-align: center;
-  font-size: 14px;
-  color: #888;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+.star {
+  color: #e63946;
+  margin-right: 2px;
 }
 
-.pharmacy-logo {
-  width: 120px;
-  height: auto;
-  display: block;
-  margin: 0 auto;
+.pharmacy-input-field {
+  flex: 1;
+  height: 46px;
+  border: none;
+  border-radius: 12px;
+  background: #f5f5f5;
+  padding: 0 18px;
+  font-size: 15px;
+  color: #333;
+  outline: none;
+  transition: all 0.2s;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.pharmacy-input-field:focus {
+  box-shadow: 0 0 0 3px rgba(0, 97, 193, 0.15);
+  background: #fff;
+}
+
+.location-field {
+  cursor: pointer;
+  color: #888;
+}
+
+/* ───── Working Hours ───── */
+.working-hours-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.working-hours-select-box {
+  background: #f5f5f5;
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.25s;
+  border: 1.5px solid transparent;
+}
+
+.working-hours-select-box.open {
+  border-color: #003366;
+}
+
+.working-hours-select-box:hover {
+  background: #eee;
 }
 
 .select-text-content {
-  font-size: 11px;
-  color: #888;
-  line-height: 1.6;
-  text-align: right;
-  flex-grow: 1;
+  font-size: 12px;
+  color: #666;
+  line-height: 1.7;
 }
 
 .down-arrow-icon {
-  color: #004d99;
-  font-size: 14px;
-  margin-left: 10px;
-  transition: transform 0.3s ease;
+  font-size: 13px;
+  color: #003366;
+  transition: transform 0.3s;
+  flex-shrink: 0;
 }
 
 .down-arrow-icon.rotated {
@@ -180,183 +160,376 @@
 .working-hours-collapsible {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.4s ease-out, opacity 0.3s ease;
   opacity: 0;
+  transition: all 0.35s ease;
 }
 
 .working-hours-collapsible.show {
-  max-height: 300px;
+  max-height: 400px;
   opacity: 1;
 }
 
-/* Left Box Styling (Tabs) */
+.working-hours-inputs-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 6px 0 6px 10px;
+}
+
+.hour-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hour-label {
+  width: 130px;
+  font-size: 14px;
+  color: #444;
+  flex-shrink: 0;
+}
+
+.hour-input-field {
+  width: 130px;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  background: #f5f5f5;
+  padding: 0 12px;
+  outline: none;
+  text-align: center;
+  font-size: 14px;
+  color: #333;
+  transition: 0.2s;
+}
+
+.hour-input-field:focus {
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(0, 97, 193, 0.12);
+}
+
+/* ───── Checkboxes (Days, Services) ───── */
+.checkboxes-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.custom-checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f5f5f5;
+
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.custom-checkbox-item:hover {
+  border-color: #2563eb;
+  background: #fafbff;
+}
+
+.custom-checkbox-item input {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #003366;
+}
+
+.single-check {
+  width: fit-content;
+  padding: 10px 18px;
+}
+
+/* ───── Tabs ───── */
 .tabs-header-nav {
   display: flex;
-  border-bottom: 2px solid #ccc;
-  margin-bottom: 30px;
-  justify-content: space-between;
+  border-bottom: 2px solid #d6d6d6;
+  margin-bottom: 28px;
   gap: 0;
-  padding: 0;
 }
 
 .tab-nav-item {
   flex: 1;
   text-align: center;
-  padding: 10px 0;
+  padding: 12px 0;
   cursor: pointer;
-  font-size: 18px;
-  color: #333;
-  transition: all 0.2s ease;
-  border-radius: 8px 8px 0 0;
+  font-size: 16px;
   font-weight: 500;
+  color: #555;
+  transition: all 0.25s;
+  border-radius: 10px 10px 0 0;
+}
+
+.tab-nav-item:hover {
+  background: rgba(0, 51, 102, 0.05);
 }
 
 .tab-nav-item.active {
-  background-color: #003366;
-  color: #fff;
+  background: #003366;
+  color: white;
 }
 
-.tab-body-content .textarea-wrapper{
-  display: block;
-  width: 100%;
-  
-  background-color: #f3f3f3;
-}
 .tab-body-content {
-  display: block;
   width: 100%;
-  
 }
 
-/* Social Links Content */
-.social-links-wrapper {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  padding: 10px 0;
-}
-
-.social-link-item {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 15px;
-  width: 100%;
-  direction: rtl;
-}
-
-.social-input {
-  
-  background-color: #f3f3f3;
-  border: none;
-  border-radius: 10px;
-  padding: 12px 20px;
-  flex-grow: 1;
-  font-size: 14px;
-  color: #888;
-  outline: none;
-  text-align: right;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-}
-
-.social-icon-img {
-  width: 42px;
-  height: 42px;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-
-/* Upload Images Content */
-.upload-images-wrapper {
-  width: 100%;
-  height: 300px;
-  display: block;
-  
-}
-
-.upload-box {
-  width: 100%;
-  height: 100%;
-  border: none;
-  border-radius: 15px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
- 
-  
-  background-color: #f3f3f3;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-}
-
-.upload-label {
-  cursor: pointer;
-  text-align: center;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-
-.upload-icon-img {
-  width: 60px;
-  margin-bottom: 15px;
-  opacity: 0.6;
-}
-
-.upload-label p {
-  color: #888;
-  font-size: 16px;
-  margin: 0;
-}
-
+/* ───── Textarea ───── */
 .textarea-wrapper {
   width: 100%;
-  height: 300px;
- 
-  background-color: #f3f3f3;
-  border-radius: 20px;
+  height: 320px;
+  background: #f5f5f5;
+  border-radius: 16px;
   padding: 20px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
 }
 
 .pharmacy-textarea {
   width: 100%;
   height: 100%;
-  background-color: transparent;
   border: none;
+  background: transparent;
   resize: none;
   outline: none;
-  font-size: 16px;
-  color: #999;
-  text-align: center;
+  font-size: 15px;
+  color: #666;
   line-height: 1.8;
 }
 
-/* Footer Button Styling */
+.pharmacy-textarea::placeholder {
+  color: #aaa;
+}
+
+/* ───── Upload ───── */
+.upload-images-wrapper {
+  width: 100%;
+  height: 320px;
+}
+
+.upload-box {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  background: #f5f5f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.2s;
+}
+
+.upload-box:hover {
+  background: #eee;
+}
+
+.upload-label {
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+.upload-icon-img {
+  width: 56px;
+  opacity: 0.5;
+  transition: 0.2s;
+}
+
+.upload-box:hover .upload-icon-img {
+  opacity: 0.7;
+}
+
+.upload-label p {
+  color: #777;
+  font-size: 15px;
+  margin: 0;
+}
+
+/* ───── Social Links ───── */
+.social-links-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.social-link-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.social-icon-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.social-input {
+  flex: 1;
+  height: 46px;
+  border: none;
+  border-radius: 12px;
+  background: #f5f5f5;
+  padding: 0 16px;
+  font-size: 14px;
+  color: #555;
+  outline: none;
+  text-align: right;
+  transition: 0.2s;
+}
+
+.social-input:focus {
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(0, 97, 193, 0.12);
+}
+
+/* ───── Footer ───── */
 .form-footer-action {
   display: flex;
   justify-content: center;
-  margin-top: 50px;
+  margin-top: 44px;
+  padding-bottom: 40px;
 }
 
 .pharmacy-save-btn {
-  background-color: #0061c1;
+  background: #0061c1;
   color: white;
   border: none;
-  border-radius: 35px;
-  padding: 14px 80px;
-  font-size: 20px;
+  border-radius: 40px;
+  padding: 14px 90px;
+  font-size: 18px;
   font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition: all 0.25s;
+  box-shadow: 0 2px 8px rgba(0, 97, 193, 0.2);
 }
 
 .pharmacy-save-btn:hover {
-  background-color: #004d99;
+  background: #004d99;
+  box-shadow: 0 4px 14px rgba(0, 97, 193, 0.3);
+  transform: translateY(-1px);
+}
+
+.pharmacy-save-btn:active {
+  transform: translateY(0);
+}
+
+.pharmacy-save-btn:disabled {
+  opacity: 0.6;
+  box-shadow: none;
+}
+
+/* ───── Map Modal ───── */
+.map-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(3px);
+}
+
+.map-modal {
+  width: 750px;
+  max-width: 92%;
+  background: white;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
+}
+
+.map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.map-header span {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.map-close {
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  cursor: pointer;
+  color: #666;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: 0.15s;
+}
+
+.map-close:hover {
+  background: #f3f4f6;
+  color: #111;
+}
+
+/* ───── Responsive ───── */
+@media (max-width: 992px) {
+  .data-pharmacy-page-wrapper {
+    padding: 24px 16px 0;
+    width: 100%;
+  }
+
+  .sub-title {
+    font-size: 26px;
+  }
+
+  .input-field-group,
+  .working-hours-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .input-field-group label,
+  .working-hours-main-label {
+    width: 100%;
+  }
+
+  .pharmacy-input-field {
+    width: 100%;
+  }
+
+  .form-box-container {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 576px) {
+  .sub-title {
+    font-size: 22px;
+  }
+
+  .pharmacy-save-btn {
+    width: 100%;
+    padding: 14px 20px;
+  }
+
+  .tab-nav-item {
+    font-size: 14px;
+    padding: 10px 0;
+  }
+
+  .checkboxes-container {
+    gap: 8px;
+  }
+
+  .custom-checkbox-item {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
 }
